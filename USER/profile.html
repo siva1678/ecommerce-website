@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | MyShop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/USER/css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="/USER/index.html" class="logo">
+        <i class="fa-solid fa-layer-group"></i> MyShop
+    </a>
+
+    <div class="nav-center"></div>
+
+    <div class="nav-right">
+        <a href="/USER/index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="/USER/orders.html" class="nav-link"><i class="fa-solid fa-box-open"></i> Orders</a>
+        
+        <a href="/USER/cart.html" class="nav-link cart-icon-wrapper">
+            <i class="fa-solid fa-cart-shopping"></i> Cart
+            <span class="cart-badge" id="cart-count">0</span>
+        </a>
+
+        <!-- Authenticated State -->
+        <a href="/USER/profile.html" class="nav-link active" id="profileLink" style="display: none;">
+            <div class="user-badge" style="background: rgba(99, 102, 241, 0.3);">
+                <i class="fa-solid fa-user-astronaut"></i>
+                <span id="userName">User</span>
+            </div>
+        </a>
+        <button onclick="logout()" class="btn btn-outline" id="logoutBtn" style="display: none;">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+
+        <a href="/USER/login.html" class="btn btn-outline" id="loginLink">Log In</a>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main-container" style="margin-top: 3rem;">
+    
+    <div class="profile-grid">
+        <!-- Sidebar Profile Card -->
+        <div class="profile-sidebar">
+            <div class="profile-avatar" id="avatar-initial">U</div>
+            <h3 id="p-name">Loading...</h3>
+            <p id="p-email">loading@email.com</p>
+            
+            <div style="height: 1px; background: rgba(255,255,255,0.1); margin: 2rem 0;"></div>
+            
+            <button onclick="openEditProfileModal()" class="btn btn-outline" style="width: 100%; margin-bottom: 0.8rem;">
+                <i class="fa-solid fa-user-pen"></i> Edit Profile
+            </button>
+            
+            <button onclick="logout()" class="btn btn-danger" style="width: 100%;">
+                <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+            </button>
+        </div>
+
+        <!-- Right stats side -->
+        <div class="profile-details">
+            <h2 style="margin-bottom: 2rem;">Activity Dashboard</h2>
+            
+            <div class="stats-grid">
+                
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+                    <h4>Total Orders</h4>
+                    <div class="stat-value" id="stat-total-orders">-</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--success); background: var(--success-bg);"><i class="fa-solid fa-wallet"></i></div>
+                    <h4>Total Spent</h4>
+                    <div class="stat-value" id="stat-total-spent">₹0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: var(--warning); background: var(--warning-bg);"><i class="fa-solid fa-box"></i></div>
+                    <h4>Active Orders</h4>
+                    <div class="stat-value" id="stat-active-orders">-</div>
+                </div>
+                
+                <div class="stat-card" style="background: rgba(99, 102, 241, 0.1); border-color: var(--clr-primary-light);">
+                    <div class="stat-icon" style="background: rgba(99, 102, 241, 0.2); color: var(--clr-primary-light);"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <h4>Last Shipping Address</h4>
+                    <div id="stat-last-address" style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4; margin-top: 0.5rem;">
+                        No address saved yet.
+                    </div>
+                </div>
+
+            </div>
+            
+            <div style="margin-top: 3rem;">
+                <h3 style="margin-bottom: 1.5rem;">Recent Shortcuts</h3>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="/USER/orders.html" class="btn btn-outline"><i class="fa-solid fa-clock-rotate-left"></i> View Order History</a>
+                    <a href="/USER/index.html" class="btn btn-primary"><i class="fa-solid fa-shop"></i> Continue Shopping</a>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="logo">
+            <i class="fa-solid fa-layer-group"></i> MyShop
+        </div>
+        <div class="footer-links">
+            <a href="/USER/about.html">About Us</a>
+            <a href="/USER/help.html">Help Center</a>
+            <a href="/USER/privacy.html">Privacy Policy</a>
+            <a href="/USER/terms.html">Terms of Service</a>
+        </div>
+        <div class="copyright">
+            &copy; 2026 MyShop. All Rights Reserved.
+        </div>
+    </div>
+</footer>
+
+<!-- EDIT PROFILE MODAL -->
+<div id="edit-profile-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content glass-panel" style="max-width: 400px;">
+        <div class="modal-header">
+            <h3><i class="fa-solid fa-user-gear"></i> Update Profile</h3>
+            <button onclick="closeEditProfileModal()" class="close-btn">&times;</button>
+        </div>
+        <form id="edit-profile-form" onsubmit="handleUpdateProfile(event)" class="modal-body">
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="edit-name" required placeholder="Your full name">
+            </div>
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" id="edit-email" required placeholder="New email address">
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                <i class="fa-solid fa-circle-info"></i> Your order history will be preserved if you change your email.
+            </p>
+            <button type="submit" id="update-profile-btn" class="btn btn-primary" style="width: 100%;">
+                Save Changes
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<script src="/USER/js/script.js"></script>
+
+</body>
+</html>

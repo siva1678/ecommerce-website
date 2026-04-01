@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | MyShop Workspace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="CSS/admin.css">
+</head>
+<body class="admin-auth-body">
+
+<div class="auth-card">
+    <div class="auth-logo"><i class="fa-solid fa-bolt"></i></div>
+    <h2>Workspace Login</h2>
+
+    <form onsubmit="handleAdminLogin(event)">
+        <div class="input-group">
+            <i class="fas fa-user"></i>
+            <input type="text" id="username" placeholder="Admin ID / Username" required>
+        </div>
+
+        <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="password" placeholder="Passcode" required>
+        </div>
+
+        <button type="submit" class="auth-btn-submit">Authenticate <i class="fa-solid fa-arrow-right-to-bracket" style="margin-left: 5px;"></i></button>
+    </form>
+    
+    <div style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-muted); display:flex; justify-content:center; gap: 0.5rem; align-items:center;">
+        <i class="fa-solid fa-shield-halved"></i> 256-bit Encrypted Session
+    </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="JS/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | MyShop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/USER/css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="/USER/index.html" class="logo">
+        <i class="fa-solid fa-layer-group"></i> MyShop
+    </a>
+
+    <div class="nav-center">
+        <!-- Search hidden in cart for focus -->
+    </div>
+
+    <div class="nav-right">
+        <a href="/USER/index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="/USER/orders.html" class="nav-link"><i class="fa-solid fa-box-open"></i> Orders</a>
+        
+        <a href="/USER/cart.html" class="nav-link cart-icon-wrapper active">
+            <i class="fa-solid fa-cart-shopping"></i> Cart
+            <span class="cart-badge" id="cart-count">0</span>
+        </a>
+
+        <!-- Authenticated State -->
+        <a href="/USER/profile.html" class="nav-link" id="profileLink" style="display: none;">
+            <div class="user-badge">
+                <i class="fa-solid fa-user-astronaut"></i>
+                <span id="userName">User</span>
+            </div>
+        </a>
+        <button onclick="logout()" class="btn btn-outline" id="logoutBtn" style="display: none;">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+
+        <!-- Guest State -->
+        <a href="/USER/login.html" class="btn btn-outline" id="loginLink">Log In</a>
+        <a href="/USER/signup.html" class="btn btn-primary" id="signupLink">Sign Up</a>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main-container" style="margin-top: 2rem;">
+    
+    <div class="cart-header">
+        <h2>Your Shopping Cart <i class="fa-solid fa-cart-shopping" style="color: var(--clr-primary-light);"></i></h2>
+    </div>
+
+    <div class="cart-layout">
+        <!-- Cart Items List -->
+        <div class="cart-items-container" id="cart-items">
+            <!-- Dynamic Cart Items injected here -->
+            <div class="loader">
+                <i class="fa-solid fa-circle-notch"></i>
+                <p>Loading your cart...</p>
+            </div>
+        </div>
+
+        <!-- Order Summary side panel -->
+        <div class="cart-summary" id="cart-summary-panel">
+            <h3>Order Summary</h3>
+            <div class="summary-divider"></div>
+            
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="summary-subtotal">₹0</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping</span>
+                <span>Free</span>
+            </div>
+            <div class="summary-row" style="color: #10b981;">
+                <span>Discount</span>
+                <span>-₹0</span>
+            </div>
+            
+            <div class="summary-divider"></div>
+            
+            <div class="summary-total">
+                <span>Total</span>
+                <span id="total">₹0</span>
+            </div>
+            
+            <button onclick="checkout()" class="btn btn-accent" style="width: 100%; font-size: 1.1rem; padding: 1.2rem;">
+                Proceed to Checkout <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            
+            <div style="text-align: center; margin-top: 1rem; font-size: 0.85rem; opacity: 0.8;">
+                <i class="fa-solid fa-lock"></i> Secure Encrypted Checkout
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="logo">
+            <i class="fa-solid fa-layer-group"></i> MyShop
+        </div>
+        <div class="footer-links">
+            <a href="/USER/about.html">About Us</a>
+            <a href="/USER/help.html">Help Center</a>
+            <a href="/USER/privacy.html">Privacy Policy</a>
+            <a href="/USER/terms.html">Terms of Service</a>
+        </div>
+        <div class="copyright">
+            &copy; 2026 MyShop. All Rights Reserved.
+        </div>
+    </div>
+</footer>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<!-- ADDRESS MODAL -->
+<div id="address-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content glass-panel">
+        <div class="modal-header">
+            <h3><i class="fa-solid fa-truck"></i> Delivery Address</h3>
+            <button onclick="closeAddressModal()" class="close-btn">&times;</button>
+        </div>
+        <form id="address-form" onsubmit="confirmAddress(event)" class="modal-body">
+            <div class="input-group">
+                <label>Receiver Name</label>
+                <input type="text" id="ship-name" required placeholder="Full name for delivery">
+            </div>
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="tel" id="ship-phone" required placeholder="10-digit mobile number">
+            </div>
+            <div class="input-group">
+                <label>Street Address</label>
+                <textarea id="ship-address" required placeholder="House No, Area, Street, etc."></textarea>
+            </div>
+            <div class="input-grid">
+                <div class="input-group">
+                    <label>City</label>
+                    <input type="text" id="ship-city" required placeholder="City">
+                </div>
+                <div class="input-group">
+                    <label>Pincode</label>
+                    <input type="text" id="ship-pincode" required placeholder="6-digit PIN code">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                Confirm & Pay ₹<span id="final-amount">0</span>
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- RAZORPAY SDK -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script src="/USER/js/script.js"></script>
+
+</body>
+</html>

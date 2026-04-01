@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | MyShop Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="CSS/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <!-- 🔵 SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <i class="fa-solid fa-bolt"></i> Workspace
+        </div>
+        <div class="sidebar-menu">
+            <div class="menu-item active" onclick="switchTab(this, 'dashboard-section')">
+                <i class="fa-solid fa-chart-pie"></i> Dashboard
+            </div>
+            <div class="menu-item" onclick="switchTab(this, 'products-section')">
+                <i class="fa-solid fa-tags"></i> Products
+            </div>
+            <div class="menu-item" onclick="switchTab(this, 'orders-section')">
+                <i class="fa-solid fa-box-open"></i> Orders
+            </div>
+            <div style="height: 1px; background: var(--border); margin: 1.5rem 0;"></div>
+            <div class="menu-item" style="color: var(--danger);" onclick="logout()">
+                <i class="fa-solid fa-power-off"></i> Exit System
+            </div>
+        </div>
+    </aside>
+
+    <!-- 🟠 MAIN CONTENT -->
+    <main class="main-content">
+        
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-left" id="page-title">
+                Overview
+            </div>
+            <div class="topbar-right">
+                <div class="admin-badge">
+                    <span>Admin</span>
+                    <div class="avatar"><i class="fa-solid fa-user-shield"></i></div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-area">
+
+            <!-- ================= DASHBOARD SECTION ================= -->
+            <div id="dashboard-section" class="section active">
+                <div class="section-header">
+                    <h2>Analytics & Insights</h2>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Products</h3>
+                            <p id="total-products-stat">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-cart-flatbed"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Orders</h3>
+                            <p id="total-orders-stat">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+                        <div class="stat-info">
+                            <h3>Gross Revenue</h3>
+                            <p>₹<span id="total-revenue-stat">0</span></p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="stat-info">
+                            <h3>Monthly Avg</h3>
+                            <p>₹<span id="avg-revenue-stat">0</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-panel">
+                    <h3>Revenue Forecast</h3>
+                    <div style="height: 400px; margin-top: 1rem;">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= PRODUCTS SECTION ================= -->
+            <div id="products-section" class="section">
+                
+                <div class="section-header">
+                    <h2>Inventory Management</h2>
+                    <button class="btn btn-success" onclick="exportProducts()">
+                        <i class="fa-solid fa-file-excel"></i> Export CSV
+                    </button>
+                </div>
+
+                <!-- ADD PRODUCT FORM -->
+                <div class="card-panel">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--primary);">+ New Product</h3>
+                    <form id="addProductForm" onsubmit="handleAddProduct(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Product Name</label>
+                                <input type="text" id="p-name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Price (₹)</label>
+                                <input type="number" id="p-price" class="form-control" required min="1">
+                            </div>
+                            <div class="form-group">
+                                <label>Category</label>
+                                <select id="p-category" class="form-control" required>
+                                    <option value="">Select...</option>
+                                    <!-- Populated dynamically -->
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Discount (%)</label>
+                                <input type="number" id="p-discount" class="form-control" value="0" min="0" max="99">
+                            </div>
+                            <div class="form-group">
+                                <label>Image File</label>
+                                <input type="file" id="p-image" class="form-control" required accept="image/*">
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="height: 43px; margin-bottom: 2px;">
+                                <i class="fa-solid fa-plus"></i> Add
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- PRODUCT TABLE -->
+                <div class="card-panel">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                        <input type="text" id="search-product" class="form-control" placeholder="Search by name..." style="max-width: 300px;" onkeyup="filterProductTable()">
+                    </div>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>ID</th>
+                                    <th>Product Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Discount</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-product-list">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ================= ORDERS SECTION ================= -->
+            <div id="orders-section" class="section">
+                
+                <div class="section-header">
+                    <h2>Order Fulfillment</h2>
+                </div>
+
+                <div class="card-panel">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer Email</th>
+                                    <th>Total Amount</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-orders-list">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="JS/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order History | MyShop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/USER/css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="/USER/index.html" class="logo">
+        <i class="fa-solid fa-layer-group"></i> MyShop
+    </a>
+
+    <div class="nav-center"></div>
+
+    <div class="nav-right">
+        <a href="/USER/index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="/USER/orders.html" class="nav-link active"><i class="fa-solid fa-box-open"></i> Orders</a>
+        
+        <a href="/USER/cart.html" class="nav-link cart-icon-wrapper">
+            <i class="fa-solid fa-cart-shopping"></i> Cart
+            <span class="cart-badge" id="cart-count">0</span>
+        </a>
+
+        <!-- Authenticated State -->
+        <a href="/USER/profile.html" class="nav-link" id="profileLink" style="display: none;">
+            <div class="user-badge">
+                <i class="fa-solid fa-user-astronaut"></i>
+                <span id="userName">User</span>
+            </div>
+        </a>
+        <button onclick="logout()" class="btn btn-outline" id="logoutBtn" style="display: none;">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+
+        <a href="/USER/login.html" class="btn btn-outline" id="loginLink">Log In</a>
+        <a href="/USER/signup.html" class="btn btn-primary" id="signupLink">Sign Up</a>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main-container" style="margin-top: 2rem;">
+    
+    <div style="text-align: center; margin-bottom: 3rem;">
+        <h2 class="section-title" style="margin-top: 0; margin-bottom: 1rem;">Order History</h2>
+        <p style="color: var(--text-muted);">Track, manage, and view your recent purchases.</p>
+    </div>
+
+    <div class="orders-container" id="orders-list">
+        <!-- Dynamic Orders injected here -->
+        <div class="loader">
+            <i class="fa-solid fa-circle-notch"></i>
+            <p>Fetching your orders...</p>
+        </div>
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="logo">
+            <i class="fa-solid fa-layer-group"></i> MyShop
+        </div>
+        <div class="footer-links">
+            <a href="/USER/about.html">About Us</a>
+            <a href="/USER/help.html">Help Center</a>
+            <a href="/USER/privacy.html">Privacy Policy</a>
+            <a href="/USER/terms.html">Terms of Service</a>
+        </div>
+        <div class="copyright">
+            &copy; 2026 MyShop. All Rights Reserved.
+        </div>
+    </div>
+</footer>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<script src="/USER/js/script.js"></script>
+
+</body>
+</html>
